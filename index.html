@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple, responsive loan EMI calculator. Calculate monthly instalments, total interest and total repayment.">
+  <meta name="theme-color" content="#10233f">
+  <title>EMI Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="EMI Calculator home"><span class="brand-mark">₹</span><span>EMI<span class="brand-light">Calc</span></span></a>
+      <span class="header-note">Simple loan planning</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">PLAN WITH CLARITY</p>
+      <h1>Know your EMI<br><span>before you borrow.</span></h1>
+      <p class="hero-copy">Adjust the loan amount, interest rate and tenure to see your estimated monthly instalment and repayment breakdown.</p>
+    </section>
+
+    <section class="calculator-card" aria-labelledby="calculator-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR LOAN DETAILS</p>
+          <h2 id="calculator-title">EMI calculator</h2>
+        </div>
+        <span class="live-pill"><span></span> Live calculation</span>
+      </div>
+
+      <form id="emi-form" novalidate>
+        <div class="field">
+          <div class="field-top"><label for="amount">Loan amount</label><span class="field-hint">In Indian rupees (₹)</span></div>
+          <div class="input-wrap"><span class="prefix">₹</span><input id="amount" name="amount" type="number" min="1" max="1000000000" step="1000" value="1000000" inputmode="decimal" required aria-describedby="amount-error"></div>
+          <input id="amount-range" class="range" type="range" min="10000" max="10000000" step="10000" value="1000000" aria-label="Adjust loan amount">
+          <div class="range-labels"><span>₹10,000</span><span>₹1 Crore</span></div>
+          <small class="error" id="amount-error" aria-live="polite"></small>
+        </div>
+
+        <div class="field">
+          <div class="field-top"><label for="rate">Interest rate</label><span class="field-hint">Per year (%)</span></div>
+          <div class="input-wrap"><input id="rate" name="rate" type="number" min="0" max="100" step="0.01" value="8.5" inputmode="decimal" required aria-describedby="rate-error"><span class="suffix">% p.a.</span></div>
+          <input id="rate-range" class="range" type="range" min="0" max="30" step="0.1" value="8.5" aria-label="Adjust annual interest rate">
+          <div class="range-labels"><span>0%</span><span>30%</span></div>
+          <small class="error" id="rate-error" aria-live="polite"></small>
+        </div>
+
+        <div class="field">
+          <div class="field-top"><label for="tenure">Loan tenure</label><span class="field-hint">In years</span></div>
+          <div class="input-wrap"><input id="tenure" name="tenure" type="number" min="1" max="30" step="1" value="10" inputmode="numeric" required aria-describedby="tenure-error"><span class="suffix">Years</span></div>
+          <input id="tenure-range" class="range" type="range" min="1" max="30" step="1" value="10" aria-label="Adjust loan tenure">
+          <div class="range-labels"><span>1 year</span><span>30 years</span></div>
+          <small class="error" id="tenure-error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="reset-button" id="reset-button">↺ Reset values</button>
+          <span class="secure-note">Estimates for planning purposes</span>
+        </div>
+      </form>
+
+      <aside class="results" aria-live="polite" aria-atomic="true">
+        <div class="result-top"><p class="eyebrow">YOUR ESTIMATED MONTHLY EMI</p><span class="result-icon">₹</span></div>
+        <p class="emi-value" id="emi-value">₹12,398</p>
+        <p class="result-caption">per month</p>
+        <div class="result-divider"></div>
+        <div class="breakdown">
+          <div class="breakdown-row"><span>Principal amount</span><strong id="principal-value">₹10,00,000</strong></div>
+          <div class="breakdown-row"><span>Total interest</span><strong id="interest-value">₹4,87,760</strong></div>
+          <div class="breakdown-row total-row"><span>Total repayment</span><strong id="total-value">₹14,87,760</strong></div>
+        </div>
+        <div class="ratio-track" aria-label="Principal and interest proportions"><span id="principal-bar"></span><span id="interest-bar"></span></div>
+        <div class="ratio-legend"><span><i class="dot principal-dot"></i> Principal <b id="principal-percent">67%</b></span><span><i class="dot interest-dot"></i> Interest <b id="interest-percent">33%</b></span></div>
+        <p class="disclaimer">This is an estimate. Actual EMI may vary based on lender terms, fees, rate type and rounding.</p>
+      </aside>
+    </section>
+
+    <section class="how-it-works">
+      <p class="eyebrow">UNDERSTAND THE NUMBERS</p>
+      <h2>How is your EMI calculated?</h2>
+      <p>The calculator uses the standard reducing-balance EMI formula used for monthly instalments on a loan with a fixed interest rate.</p>
+      <div class="formula" aria-label="EMI equals P times r times one plus r to the power n, divided by one plus r to the power n minus one">EMI = <span>P × r × (1 + r)<sup>n</sup></span> / <span>(1 + r)<sup>n</sup> − 1</span></div>
+      <div class="definition-grid">
+        <div><strong>P</strong><span>Loan principal</span></div>
+        <div><strong>r</strong><span>Monthly interest rate (annual rate ÷ 12 ÷ 100)</span></div>
+        <div><strong>n</strong><span>Total number of monthly payments (years × 12)</span></div>
+      </div>
+      <p class="zero-rate-note">When the interest rate is 0%, EMI is simply the principal divided by the number of months.</p>
+    </section>
+
+    <footer class="footer"><span>© <span id="year"></span> EMI Calc</span><span>Made for clear, informed planning.</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
